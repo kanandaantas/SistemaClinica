@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Medicamento')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-atendente}"></div>
+<div class="container">
+    <h1 th:text="${edicao} ? 'Editar medicamento' : 'Novo medicamento'"></h1>
+    <form th:action="@{/atendente/medicamentos/salvar}" th:object="${medicamento}" method="post" class="card">
+        <input type="hidden" th:field="*{codigo}"/>
+        <div class="form-group">
+            <label>Nome</label>
+            <input type="text" th:field="*{nome}" required/>
+        </div>
+        <div class="form-group">
+            <label>Dosagem</label>
+            <input type="number" th:field="*{dosagem}"/>
+        </div>
+        <div class="form-group">
+            <label>Tipo de dosagem</label>
+            <input type="text" th:field="*{tipoDosagem}" placeholder="ex: mg, ml, comprimido"/>
+        </div>
+        <div class="form-group">
+            <label>Descrição</label>
+            <input type="text" th:field="*{descricao}"/>
+        </div>
+        <div class="form-group">
+            <label>Observação</label>
+            <input type="text" th:field="*{observacao}"/>
+        </div>
+        <button class="btn" type="submit">Salvar</button>
+        <a th:href="@{/atendente/medicamentos}">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

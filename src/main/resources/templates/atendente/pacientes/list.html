@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pacientes')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-atendente}"></div>
+<div class="container">
+    <h1>Pacientes</h1>
+    <p><a class="btn" th:href="@{/atendente/pacientes/novo}">+ Novo paciente</a></p>
+    <table>
+        <thead>
+        <tr><th>CPF</th><th>Nome</th><th>Contato</th><th>Plano de saúde</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pacientes}">
+            <td th:text="${p.cpf}"></td>
+            <td th:text="${p.nome}"></td>
+            <td th:text="${p.contato}"></td>
+            <td th:text="${p.planoSaude}"></td>
+            <td>
+                <a th:href="@{/atendente/pacientes/editar/{cpf}(cpf=${p.cpf})}">Editar</a>
+                &nbsp;
+                <form class="inline" th:action="@{/atendente/pacientes/excluir/{cpf}(cpf=${p.cpf})}" method="post"
+                      onsubmit="return confirm('Excluir paciente?');">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

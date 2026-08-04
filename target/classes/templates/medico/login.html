@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login medico')}"></head>
+<body>
+<div class="container">
+    <h1>Login do médico</h1>
+    <div th:if="${erro}" class="alert-error">CRM ou senha inválidos.</div>
+    <form th:action="@{/medico/login}" method="post" class="card">
+        <div class="form-group">
+            <label>CRM</label>
+            <input type="text" name="crm" required/>
+        </div>
+        <div class="form-group">
+            <label>Senha</label>
+            <input type="password" name="senha" required/>
+        </div>
+        <button class="btn" type="submit">Entrar</button>
+    </form>
+    <p><a th:href="@{/}">Voltar</a></p>
+</div>
+</body>
+</html>

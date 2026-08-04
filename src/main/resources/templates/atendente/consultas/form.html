@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nova consulta')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-atendente}"></div>
+<div class="container">
+    <h1>Cadastrar consulta</h1>
+    <form th:action="@{/atendente/consultas/salvar}" method="post" class="card">
+        <div class="form-group">
+            <label>Médico</label>
+            <select name="medicoCrm" required>
+                <option value="">-- selecione --</option>
+                <option th:each="m : ${medicos}" th:value="${m.crm}"
+                        th:text="${m.nome} + ' (CRM ' + ${m.crm} + ')'"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Paciente</label>
+            <select name="pacienteCpf" required>
+                <option value="">-- selecione --</option>
+                <option th:each="p : ${pacientes}" th:value="${p.cpf}"
+                        th:text="${p.nome} + ' (CPF ' + ${p.cpf} + ')'"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Data e hora</label>
+            <input type="datetime-local" name="dataHora" required/>
+        </div>
+        <div class="form-group">
+            <label>Observação</label>
+            <input type="text" name="observacao"/>
+        </div>
+        <button class="btn" type="submit">Salvar</button>
+        <a th:href="@{/atendente/consultas}">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Consultas')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-atendente}"></div>
+<div class="container">
+    <h1>Consultas</h1>
+    <p><a class="btn" th:href="@{/atendente/consultas/nova}">+ Nova consulta</a></p>
+    <table>
+        <thead>
+        <tr><th>Código</th><th>Data/hora</th><th>Médico</th><th>Paciente</th><th>Situação</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${consultas}">
+            <td th:text="${c.codigo}"></td>
+            <td th:text="${#temporals.format(c.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${c.medicoNome}"></td>
+            <td th:text="${c.pacienteNome}"></td>
+            <td>
+                <span th:if="${c.realizada}" class="badge-realizada">Realizada</span>
+                <span th:unless="${c.realizada}" class="badge-pendente">Pendente</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

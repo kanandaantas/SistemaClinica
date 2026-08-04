@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalhe da consulta')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-medico(${medico})}"></div>
+<div class="container">
+    <h1>Consulta realizada</h1>
+
+    <div class="card">
+        <p><strong>Data/hora:</strong> <span th:text="${#temporals.format(consulta.dataHora, 'dd/MM/yyyy HH:mm')}"></span></p>
+        <p><strong>Paciente:</strong> <span th:text="${consulta.pacienteNome}"></span> (CPF <span th:text="${consulta.pacienteCpf}"></span>)</p>
+    </div>
+
+    <div class="card" th:if="${prontuario != null}">
+        <h2>Prontuário</h2>
+        <p><strong>Descrição:</strong> <span th:text="${prontuario.descricao}"></span></p>
+        <p><strong>Observação:</strong> <span th:text="${prontuario.observacao}"></span></p>
+    </div>
+
+    <div class="card" th:if="${receituario != null}">
+        <h2>Receituário</h2>
+        <p><strong>Observação:</strong> <span th:text="${receituario.observacao}"></span></p>
+        <table>
+            <thead>
+            <tr><th>Medicamento</th><th>Dosagem</th><th>Intervalo (h)</th><th>Observação</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${receituario.itens}">
+                <td th:text="${item.medicamentoNome}"></td>
+                <td th:text="${item.dosagem}"></td>
+                <td th:text="${item.intervaloEntreDoses}"></td>
+                <td th:text="${item.observacao}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card" th:if="${receituario == null}">
+        <p>Nenhum receituário cadastrado para esta consulta.</p>
+    </div>
+
+    <p><a th:href="@{/medico/historico}">Voltar</a></p>
+</div>
+</body>
+</html>

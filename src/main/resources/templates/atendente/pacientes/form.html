@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Paciente')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-atendente}"></div>
+<div class="container">
+    <h1 th:text="${edicao} ? 'Editar paciente' : 'Novo paciente'"></h1>
+    <form th:action="@{/atendente/pacientes/salvar}" th:object="${paciente}" method="post" class="card">
+        <div class="form-group">
+            <label>CPF</label>
+            <input type="text" th:field="*{cpf}" th:readonly="${edicao}" required/>
+        </div>
+        <div class="form-group">
+            <label>Nome</label>
+            <input type="text" th:field="*{nome}" required/>
+        </div>
+        <div class="form-group">
+            <label>Endereço</label>
+            <input type="text" th:field="*{endereco}"/>
+        </div>
+        <div class="form-group">
+            <label>Contato</label>
+            <input type="text" th:field="*{contato}"/>
+        </div>
+        <div class="form-group">
+            <label>Plano de saúde</label>
+            <input type="text" th:field="*{planoSaude}"/>
+        </div>
+        <button class="btn" type="submit">Salvar</button>
+        <a th:href="@{/atendente/pacientes}">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

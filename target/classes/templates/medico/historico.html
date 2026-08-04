@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Historico')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-medico(${medico})}"></div>
+<div class="container">
+    <h1>Consultas realizadas</h1>
+    <table>
+        <thead>
+        <tr><th>Data/hora</th><th>Paciente</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${consultas}">
+            <td th:text="${#temporals.format(c.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${c.pacienteNome}"></td>
+            <td><a class="btn" th:href="@{/medico/historico/{codigo}(codigo=${c.codigo})}">Ver prontuário</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(consultas)}">
+            <td colspan="3">Nenhuma consulta realizada ainda.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

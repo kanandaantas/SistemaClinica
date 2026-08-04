@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Consulta')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav-medico(${medico})}"></div>
+<div class="container">
+    <h1>Dados da consulta</h1>
+
+    <div class="card">
+        <p><strong>Data/hora:</strong> <span th:text="${#temporals.format(consulta.dataHora, 'dd/MM/yyyy HH:mm')}"></span></p>
+        <p><strong>Observação da consulta:</strong> <span th:text="${consulta.observacao}"></span></p>
+        <h3>Paciente</h3>
+        <p><strong>Nome:</strong> <span th:text="${consulta.pacienteNome}"></span></p>
+        <p><strong>CPF:</strong> <span th:text="${consulta.pacienteCpf}"></span></p>
+    </div>
+
+    <div class="card" th:if="${prontuario == null}">
+        <h2>Cadastrar prontuário</h2>
+        <form th:action="@{/medico/consultas/{codigo}/prontuario(codigo=${consulta.codigo})}" method="post">
+            <div class="form-group">
+                <label>Descrição</label>
+                <textarea name="descricao" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Observação</label>
+                <textarea name="observacao" rows="2"></textarea>
+            </div>
+            <button class="btn" type="submit">Salvar prontuário</button>
+        </form>
+    </div>
+
+    <div class="card" th:if="${prontuario != null}">
+        <h2>Prontuário</h2>
+        <p><strong>Descrição:</strong> <span th:text="${prontuario.descricao}"></span></p>
+        <p><strong>Observação:</strong> <span th:text="${prontuario.observacao}"></span></p>
+    </div>
+
+    <div class="card" th:if="${prontuario != null and receituario == null}">
+        <h2>Cadastrar receituário (opcional)</h2>
+        <form th:action="@{/medico/consultas/{codigo}/receituario(codigo=${consulta.codigo})}" method="post">
+            <div class="form-group">
+                <label>Observação do receituário</label>
+                <input type="text" name="observacaoReceituario"/>
+            </div>
+
+            <h3>Itens (medicamentos)</h3>
+            <p>Preencha ao menos uma linha selecionando o medicamento. Linhas sem medicamento selecionado são ignoradas.</p>
+
+            <div th:each="i : ${#numbers.sequence(1, 5)}" class="form-group" style="border-bottom:1px solid #ddd; padding-bottom:10px;">
+                <label th:text="'Item ' + ${i}"></label>
+                <select name="medicamentoCodigo">
+                    <option value="">-- nenhum --</option>
+                    <option th:each="med : ${medicamentos}" th:value="${med.codigo}"
+                            th:text="${med.nome} + ' (' + ${med.tipoDosagem} + ')'"></option>
+                </select>
+                <input type="number" name="dosagem" placeholder="Dosagem"/>
+                <input type="number" name="intervalo" placeholder="Intervalo entre doses (horas)"/>
+                <input type="text" name="obsItem" placeholder="Observacao do item"/>
+            </div>
+
+            <button class="btn" type="submit">Salvar receituário</button>
+        </form>
+    </div>
+
+    <div class="card" th:if="${receituario != null}">
+        <h2>Receituário</h2>
+        <p><strong>Observação:</strong> <span th:text="${receituario.observacao}"></span></p>
+        <table>
+            <thead>
+            <tr><th>Medicamento</th><th>Dosagem</th><th>Intervalo (h)</th><th>Observação</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${receituario.itens}">
+                <td th:text="${item.medicamentoNome}"></td>
+                <td th:text="${item.dosagem}"></td>
+                <td th:text="${item.intervaloEntreDoses}"></td>
+                <td th:text="${item.observacao}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p><a th:href="@{/medico/home}">Voltar</a></p>
+</div>
+</body>
+</html>

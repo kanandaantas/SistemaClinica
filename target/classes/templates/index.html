@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<div class="container">
+    <h1>Sistema da Clínica</h1>
+    <p>Selecione a perspectiva de acesso:</p>
+    <p><a class="btn" th:href="@{/atendente/pacientes}">Sou atendente</a></p>
+    <p><a class="btn" th:href="@{/medico/login}">Sou médico</a></p>
+</div>
+</body>
+</html>

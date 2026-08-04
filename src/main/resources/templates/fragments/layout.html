@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8"/>
+    <title th:text="${titulo} + ' - Clinica'">Clinica</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:fragment="nav-atendente">
+    <nav class="nav">
+        <a th:href="@{/}">Início</a>
+        <a th:href="@{/atendente/pacientes}">Pacientes</a>
+        <a th:href="@{/atendente/medicos}">Médicos</a>
+        <a th:href="@{/atendente/medicamentos}">Medicamentos</a>
+        <a th:href="@{/atendente/consultas}">Consultas</a>
+    </nav>
+</div>
+<div th:fragment="nav-medico(medico)">
+    <nav class="nav">
+        <span th:if="${medico != null}">Dr(a). <span th:text="${medico.nome}"></span></span>
+        <a th:href="@{/medico/home}">Consultas pendentes</a>
+        <a th:href="@{/medico/historico}">Histórico</a>
+        <form th:action="@{/medico/logout}" method="post" style="display:inline">
+            <button type="submit">Sair</button>
+        </form>
+    </nav>
+</div>
+</body>
+</html>
